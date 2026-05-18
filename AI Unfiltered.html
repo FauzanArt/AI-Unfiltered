@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Unfiltered | PT Nalar Utama Nusantara</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AlpineJS for Interactive State -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0B0F19',
+                        darkCard: '#151C2C',
+                        brandBlue: '#3B82F6',
+                        brandCyan: '#06B6D4',
+                        accentPurp: '#8B5CF6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #F3F4F6;
+        }
+        /* Custom Glowing Background Effects */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(21, 28, 44, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+            transform: translateY(-4px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden" x-data="{ activeTab: 'all', nalarModal: false, activeService: null, mobileMenu: false }">
+
+    <!-- Background Ornaments (Glow Orbs) -->
+    <div class="glow-orb bg-brandBlue w-96 h-96 -top-20 -left-20"></div>
+    <div class="glow-orb bg-brandCyan w-96 h-96 top-[30%] -right-20"></div>
+    <div class="glow-orb bg-accentPurp w-[500px] h-[500px] bottom-[10%] left-[10%]"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 w-full border-b border-gray-800/80 bg-darkBg/90 backdrop-blur-md">
+        <div class="container mx-auto flex items-center justify-between px-6 py-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brandBlue to-brandCyan text-white shadow-lg shadow-brandBlue/20">
+                    <i class="fa-solid fa-brain text-xl"></i>
+                    <div class="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white block">AI Unfiltered</span>
+                    <span class="text-[9px] text-gray-400 tracking-widest uppercase block -mt-1 font-semibold">PT Nalar Utama Nusantara</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-brandCyan transition-colors">About Us</a>
+                <a href="#nalar-gap" class="hover:text-brandCyan transition-colors">Nalar Gap</a>
+                <a href="#services" class="hover:text-brandCyan transition-colors font-semibold px-2 py-1 rounded bg-brandBlue/10 border border-brandBlue/20">Products & Solutions</a>
+                <a href="#coverage" class="hover:text-brandCyan transition-colors">Project Coverage</a>
+                <a href="#partners" class="hover:text-brandCyan transition-colors">Partners</a>
+            </nav>
+
+            <!-- CTA / Contact Button -->
+            <div class="hidden md:block">
+                <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-brandBlue to-brandCyan text-sm font-semibold text-white shadow-md shadow-brandBlue/10 hover:shadow-brandBlue/30 hover:scale-[1.02] transition-all">
+                    Contact Us <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <i class="fa-solid" :class="mobileMenu ? 'fa-xmark text-2xl' : 'fa-bars text-xl'"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div x-show="mobileMenu" x-transition 
+             class="md:hidden absolute top-full left-0 w-full bg-darkBg border-b border-gray-800 px-6 py-6 space-y-4 shadow-xl z-50">
+            <a href="#about" @click="mobileMenu = false" class="block text-gray-300 hover:text-brandCyan transition-colors py-2">About Us</a>
+            <a href="#nalar-gap" @click="mobileMenu = false" class="block text-gray-300 hover:text-brandCyan transition-colors py-2">Nalar Gap Calculator</a>
+            <a href="#services" @click="mobileMenu = false" class="block text-brandCyan font-semibold py-2">Solutions & Products</a>
+            <a href="#coverage" @click="mobileMenu = false" class="block text-gray-300 hover:text-brandCyan transition-colors py-2">Project Coverage</a>
+            <a href="#partners" @click="mobileMenu = false" class="block text-gray-300 hover:text-brandCyan transition-colors py-2">KADIN Partnership</a>
+            <a href="#contact" @click="mobileMenu = false" class="block text-center py-3 rounded-xl bg-gradient-to-r from-brandBlue to-brandCyan font-semibold text-white">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-12 md:py-20">
+        <div class="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brandBlue/10 border border-brandBlue/20 text-brandCyan text-xs font-semibold tracking-wide uppercase">
+                    <span class="flex h-2 w-2 rounded-full bg-brandCyan animate-pulse"></span>
+                    Archipelago's Leading AI Literacy & Solutions Hub
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-white">
+                    Breaking Down the <br class="hidden sm:inline">
+                    Complexity of <span class="bg-clip-text text-transparent bg-gradient-to-r from-brandBlue via-brandCyan to-accentPurp">AI Technology</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    We bridge the gap between raw data potential and strategic decision-making through enterprise artificial intelligence integration, custom workflow automation, and frameworks driven by logic and data integrity.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a href="#services" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brandBlue to-brandCyan font-bold text-white shadow-lg shadow-brandBlue/20 hover:shadow-brandBlue/40 hover:scale-[1.02] transition-all text-center">
+                        Explore Our Solutions
+                    </a>
+                    <a href="#nalar-gap" class="px-8 py-4 rounded-xl bg-darkCard border border-gray-700 hover:border-gray-500 font-bold text-gray-300 hover:text-white transition-all text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calculator text-brandCyan"></i> Calculate Your "Nalar Gap"
+                    </a>
+                </div>
+
+                <!-- Mini stats showcase -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-gray-800/80 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <span class="block text-2xl md:text-3xl font-extrabold text-white">10x</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Workflow Efficiency</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl md:text-3xl font-extrabold text-white">40%</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Water Saved (AgriTech)</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl md:text-3xl font-extrabold text-white">30%</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Downtime Reduction</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Graphic / Visual Dashboard -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="relative w-full max-w-md aspect-square glass-panel rounded-3xl p-8 border border-gray-700/50 shadow-2xl relative overflow-hidden">
+                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-brandBlue/20 rounded-full filter blur-3xl"></div>
+                    
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="flex h-3.5 w-3.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase">System Active</span>
+                        </div>
+                        <span class="text-[10px] text-gray-500 font-mono">ID: NALAR-09-2025</span>
+                    </div>
+
+                    <!-- Simulated Visuals resembling AI Analysis -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-darkBg/60 border border-gray-800">
+                            <span class="text-[11px] text-gray-500 uppercase tracking-widest block mb-2">Social Media Content Generation</span>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-brands fa-tiktok text-pink-500"></i>
+                                    <span class="text-sm font-semibold text-white">Shorts & Reels Production</span>
+                                </div>
+                                <span class="text-xs text-brandCyan font-mono">+12.4K videos/day</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                                <div class="bg-gradient-to-r from-brandBlue to-brandCyan h-1.5 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-darkBg/60 border border-gray-800">
+                            <span class="text-[11px] text-gray-500 uppercase tracking-widest block mb-2">Smart IoT AgriTech</span>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-droplet text-brandBlue animate-bounce"></i>
+                                    <span class="text-sm font-semibold text-white">Precision Irrigation</span>
+                                </div>
+                                <span class="text-xs text-emerald-400 font-mono">Optimal Moisture (74%)</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-darkBg/60 border border-gray-800">
+                            <span class="text-[11px] text-gray-500 uppercase tracking-widest block mb-2">Predictive Energy Maintenance</span>
+                            <div class="flex items-center justify-between">
+                                <div class="flex gap-2 items-center">
+                                    <i class="fa-solid fa-bolt text-amber-400"></i>
+                                    <span class="text-sm font-semibold text-white">Rig Asset Lifecycle</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">No Failures</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Glowing Decorative Circle similar to PDF page 2 -->
+                    <div class="absolute -bottom-16 -left-16 w-44 h-44 rounded-full border border-brandCyan/20 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full bg-brandCyan/5 animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MISSION & VISION SECTION -->
+    <section id="about" class="py-24 border-t border-gray-800 bg-darkBg/50 relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16 space-y-4">
+                <span class="text-brandCyan font-semibold text-sm tracking-wider uppercase">Our Mission & Vision</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">PT Nalar Utama Nusantara</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-brandBlue to-brandCyan mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                <!-- Vision Card -->
+                <div class="glass-panel p-8 md:p-12 rounded-3xl flex flex-col justify-between border border-brandCyan/10 relative overflow-hidden group hover:border-brandCyan/30 transition-colors">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brandCyan/5 rounded-bl-full group-hover:bg-brandCyan/10 transition-colors"></div>
+                    <div class="space-y-6 relative z-10">
+                        <div class="h-14 w-14 rounded-2xl bg-brandCyan/10 border border-brandCyan/20 flex items-center justify-center text-brandCyan text-2xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Our Vision</h3>
+                        <p class="text-lg text-gray-300 leading-relaxed font-medium italic">
+                            "To become the leading AI literacy and solutions hub in the archipelago, driven by logic and data integrity."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="glass-panel p-8 md:p-12 rounded-3xl border border-brandBlue/10 relative overflow-hidden group hover:border-brandBlue/30 transition-colors">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brandBlue/5 rounded-bl-full group-hover:bg-brandBlue/10 transition-colors"></div>
+                    <div class="space-y-6 relative z-10">
+                        <div class="h-14 w-14 rounded-2xl bg-brandBlue/10 border border-brandBlue/20 flex items-center justify-center text-brandBlue text-2xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Our Mission</h3>
+                        
+                        <ul class="space-y-4 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue text-xs font-bold border border-brandBlue/20">1</span>
+                                <span class="leading-relaxed">Breaking down the complexity of AI technology into content that is easy to understand.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue text-xs font-bold border border-brandBlue/20">2</span>
+                                <span class="leading-relaxed">Supporting the adoption of AI technology across various industries in Indonesia.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brandBlue/10 text-brandBlue text-xs font-bold border border-brandBlue/20">3</span>
+                                <span class="leading-relaxed">Providing high-quality education, workshops, and certified training on the latest AI tools.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE "NALAR GAP" ASSESSMENT INTERACTIVE TOOL (PDF page 9) -->
+    <section id="nalar-gap" class="py-24 border-t border-gray-800 bg-gradient-to-b from-darkBg to-darkCard relative" x-data="{
+        manualTasks: 50,
+        dataUnused: 60,
+        contentHours: 20,
+        get hourLoss() { return Math.round((this.manualTasks * 0.4) + (this.contentHours * 0.8)) },
+        get opportunityRisk() { 
+            let score = (parseInt(this.manualTasks) + parseInt(this.dataUnused) + (this.contentHours * 5)) / 3;
+            return Math.min(Math.round(score), 100);
+        }
+    }">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brandCyan font-semibold text-sm tracking-wider uppercase">The 'Nalar' Gap Analysis</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Are Your Digital Operations Experiencing Bottlenecks?</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Many companies collect massive volumes of data, yet lack the analytical capability (reasoning/intelligence) to transform it into strategic insights. We call this <strong class="text-white">"The Nalar Gap"</strong>. 
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <div class="p-2 rounded-lg bg-red-500/10 text-red-400 mt-1"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Operational Inefficiency</h4>
+                                <p class="text-sm text-gray-400">Business processes rely heavily on manual intervention for repetitive and administrative tasks, slowing down cycles and increasing errors.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400 mt-1"><i class="fa-solid fa-database"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Underutilized Data Assets</h4>
+                                <p class="text-sm text-gray-400">Failing to transform social media, logistics, or internal operational data into structured business reasoning.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="p-2 rounded-lg bg-pink-500/10 text-pink-400 mt-1"><i class="fa-solid fa-video-slash"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Creative Production Bottlenecks</h4>
+                                <p class="text-sm text-gray-400">Conventional creative teams cannot match algorithm speed, leading to high production costs and lost brand momentum.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Calculator Widget -->
+                <div class="lg:col-span-7 glass-panel p-8 rounded-3xl border border-brandBlue/20 shadow-xl relative">
+                    <div class="absolute top-4 right-4"><i class="fa-solid fa-calculator text-brandBlue text-xl opacity-30"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-6">Calculate Your Digital Risk &amp; Inefficiency</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Slider 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <label class="text-gray-300">Percentage of Manual Administrative Tasks:</label>
+                                <span class="text-brandCyan font-bold" x-text="manualTasks + '%'"></span>
+                            </div>
+                            <input type="range" min="10" max="100" x-model="manualTasks" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandCyan">
+                            <span class="text-[11px] text-gray-500 block mt-1">Estimated employee time spent on manual data entry, processing, and approvals.</span>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <label class="text-gray-300">Unutilized Internal &amp; Social Media Data:</label>
+                                <span class="text-brandBlue font-bold" x-text="dataUnused + '%'"></span>
+                            </div>
+                            <input type="range" min="10" max="100" x-model="dataUnused" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandBlue">
+                            <span class="text-[11px] text-gray-500 block mt-1">Sales records, audience metrics, and operations sitting stagnant without AI modeling.</span>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-2">
+                                <label class="text-gray-300">Weekly Hours Spent on Social Media Design &amp; Video Editing:</label>
+                                <span class="text-accentPurp font-bold" x-text="contentHours + ' Hrs'"></span>
+                            </div>
+                            <input type="range" min="5" max="80" x-model="contentHours" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-accentPurp">
+                            <span class="text-[11px] text-gray-500 block mt-1">Total combined creative hours dedicated to drafting, resizing, and uploading brand content.</span>
+                        </div>
+                    </div>
+
+                    <!-- Computed Output Display -->
+                    <div class="grid grid-cols-2 gap-4 mt-8 pt-8 border-t border-gray-800">
+                        <div class="p-4 rounded-2xl bg-darkBg/80 border border-gray-800 text-center">
+                            <span class="text-xs text-gray-500 block uppercase font-bold tracking-wider">Potential Hours Saved</span>
+                            <span class="text-3xl font-extrabold text-emerald-400 block mt-1" x-text="hourLoss + ' Hrs/week'"></span>
+                            <span class="text-[10px] text-gray-500 block mt-1">Through AI Workflow Automation</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-darkBg/80 border border-gray-800 text-center">
+                            <span class="text-xs text-gray-500 block uppercase font-bold tracking-wider">Risk &amp; Opportunity Loss</span>
+                            <span class="text-3xl font-extrabold block mt-1" 
+                                  :class="opportunityRisk > 70 ? 'text-rose-500' : (opportunityRisk > 40 ? 'text-amber-500' : 'text-emerald-400')"
+                                  x-text="opportunityRisk + ' / 100'"></span>
+                            <span class="text-[10px] text-gray-500 block mt-1">Higher score indicates urgent need for AI</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <a href="#contact" class="inline-flex items-center gap-2 text-sm text-brandCyan font-bold hover:underline">
+                            Get a Free Workflow Audit by AI Unfiltered <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US? -->
+    <section class="py-24 border-t border-gray-800 bg-darkBg relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-brandCyan font-semibold text-sm tracking-wider uppercase">Our Advantages</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Why Choose AI Unfiltered?</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-brandBlue to-brandCyan mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Point 1 -->
+                <div class="glass-panel p-8 rounded-3xl border border-gray-800 hover:border-brandCyan/20 transition-all group">
+                    <div class="h-12 w-12 rounded-xl bg-gradient-to-tr from-brandBlue to-brandCyan text-white flex items-center justify-center text-xl font-bold mb-6">
+                        #1
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Algorithm Domination</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Our AI content engineering strategy provides clients with a competitive advantage to consistently and measurably dominate social media algorithms (TikTok, Reels, Shorts).
+                    </p>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="glass-panel p-8 rounded-3xl border border-gray-800 hover:border-brandCyan/20 transition-all group">
+                    <div class="h-12 w-12 rounded-xl bg-gradient-to-tr from-brandBlue to-brandCyan text-white flex items-center justify-center text-xl font-bold mb-6">
+                        #2
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Global Market Standards</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        We bring extensive experience in serving international clients through global platforms, ensuring both aesthetic and technical outputs meet world-class market standards.
+                    </p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="glass-panel p-8 rounded-3xl border border-gray-800 hover:border-brandCyan/20 transition-all group">
+                    <div class="h-12 w-12 rounded-xl bg-gradient-to-tr from-brandBlue to-brandCyan text-white flex items-center justify-center text-xl font-bold mb-6">
+                        #3
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Seamless Automation</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Our AI Workflow Automation services are designed to eliminate administrative inefficiencies, enabling organizations to focus on strategic decision-making.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE PRODUCTS & SERVICES (Interactive Tab Filter) -->
+    <section id="services" class="py-24 border-t border-gray-800 bg-darkCard/30 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-brandCyan font-semibold text-sm tracking-wider uppercase">Our Core Solutions</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Integrated Products &amp; Services</h2>
+                <p class="text-gray-400 text-sm max-w-xl mx-auto">
+                    Select a category below to explore how we deploy customized artificial intelligence systems across various sectors and industries.
+                </p>
+            </div>
+
+            <!-- Tab Buttons (Alpine JS Driven) -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12">
+                <button @click="activeTab = 'all'" :class="activeTab === 'all' ? 'bg-brandBlue text-white' : 'bg-darkBg text-gray-400 border border-gray-800 hover:border-gray-700'" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all">
+                    All Services
+                </button>
+                <button @click="activeTab = 'content'" :class="activeTab === 'content' ? 'bg-brandBlue text-white' : 'bg-darkBg text-gray-400 border border-gray-800 hover:border-gray-700'" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all">
+                    Social &amp; Creative
+                </button>
+                <button @click="activeTab = 'consulting'" :class="activeTab === 'consulting' ? 'bg-brandBlue text-white' : 'bg-darkBg text-gray-400 border border-gray-800 hover:border-gray-700'" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all">
+                    Consulting &amp; Automation
+                </button>
+                <button @click="activeTab = 'academy'" :class="activeTab === 'academy' ? 'bg-brandBlue text-white' : 'bg-darkBg text-gray-400 border border-gray-800 hover:border-gray-700'" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all">
+                    Literacy &amp; Academy
+                </button>
+                <button @click="activeTab = 'industry'" :class="activeTab === 'industry' ? 'bg-brandBlue text-white' : 'bg-darkBg text-gray-400 border border-gray-800 hover:border-gray-700'" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all">
+                    Sectors (Agri &amp; Energy)
+                </button>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: AI-Generated Social Media Production (Creative Category) -->
+                <div x-show="activeTab === 'all' || activeTab === 'content'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandCyan/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-photo-film"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">AI-Generated Social Media Production</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Fully automated production of short-form video content (TikTok, Reels, Shorts) at a massive scale, designed to optimize distribution and maximize audience retention.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'social-media'" class="text-brandCyan font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2: Enterprise AI Consulting (Consulting Category) -->
+                <div x-show="activeTab === 'all' || activeTab === 'consulting'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandBlue/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-brandBlue to-indigo-500 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Enterprise AI Transformation</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            High-level consulting to integrate AI into corporate structures, helping traditional businesses transition safely into agile, data-driven entities.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'consulting-detail'" class="text-brandBlue font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3: Market Intelligence (Consulting/All) -->
+                <div x-show="activeTab === 'all' || activeTab === 'consulting'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandCyan/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-violet-500 to-purple-500 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Market Intelligence Analysis</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Strategic research on future market trends powered by AI, focusing on audience interest shifts and benchmarking competitors in the digital sector.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'market-intelligence'" class="text-brandCyan font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4: AI Workflow Automation (Consulting/All) -->
+                <div x-show="activeTab === 'all' || activeTab === 'consulting'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandCyan/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">AI Workflow Automation</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Auditing, designing, and implementing automated workflows to eliminate repetitive admin tasks and increase overall operational turnaround speed.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'workflow-automation'" class="text-brandCyan font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5: AI Literacy Workshop (Academy) -->
+                <div x-show="activeTab === 'all' || activeTab === 'academy'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandBlue/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">AI Literacy &amp; Academy</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Intensive training programs (Prompt Engineering, Workflows) and capability certifications designed to elevate staff proficiency securely.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'academy-detail'" class="text-brandBlue font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6: AI & IoT Smart Farming (Industry) -->
+                <div x-show="activeTab === 'all' || activeTab === 'industry'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandCyan/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">AI &amp; IoT Smart Farming</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Integrating AI and IoT systems to automate irrigation, optimize precision fertilization, and detect crop anomalies via computer vision.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'smart-farming'" class="text-brandCyan font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 7: AI for Energy & Oil Industry (Industry) -->
+                <div x-show="activeTab === 'all' || activeTab === 'industry'" x-transition 
+                     class="glass-panel p-6 rounded-3xl border border-gray-800 hover:border-brandBlue/30 transition-all flex flex-col justify-between group font-sans">
+                    <div>
+                        <div class="h-12 w-12 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-oil-well"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">AI for Energy &amp; Oil Industry</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                            Predictive maintenance on critical pipeline/rig assets, real-time smart sensor mapping, energy consumption optimization, and safety monitoring.
+                        </p>
+                    </div>
+                    <button @click="activeService = 'energy-oil'" class="text-brandBlue font-semibold text-xs inline-flex items-center gap-2 group-hover:underline">
+                        View Impact &amp; Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MODALS / SERVICE EXPLORER SIDE PANEL (Alpine.js Interactive) -->
+        <template x-if="activeService">
+            <div class="fixed inset-0 z-50 flex items-center justify-end bg-black/60 backdrop-blur-sm transition-opacity" @click="activeService = null">
+                <div class="w-full max-w-lg h-full bg-darkCard border-l border-gray-800 p-8 overflow-y-auto" @click.stop>
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-xs text-brandCyan font-mono uppercase tracking-widest">AI Solution Deep-Dive</span>
+                        <button @click="activeService = null" class="h-8 w-8 rounded-full bg-gray-800/80 text-gray-400 hover:text-white flex items-center justify-center">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Modal Content 1: Social Media -->
+                    <div x-show="activeService === 'social-media'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">AI Social Media Production</h3>
+                        <p class="text-gray-300">
+                            We build automated AI-driven visual content pipelines to help corporate brands and organizations master short-form videos without traditional production bottlenecks.
+                        </p>
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-white text-sm uppercase tracking-wide">Operational Pillars:</h4>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800 flex gap-3">
+                                <i class="fa-solid fa-gears text-brandCyan mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Al-Generated Social Media Production</h5>
+                                    <p class="text-xs text-gray-400">Mass-scale generation of short-form videos optimized for TikTok, Reels, and Shorts.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800 flex gap-3">
+                                <i class="fa-solid fa-wand-magic-sparkles text-pink-500 mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">High-End Visual Identity</h5>
+                                    <p class="text-xs text-gray-400">Generative styling and localized video rendering pipelines to maximize viewer retention.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Content 2: AI Consulting -->
+                    <div x-show="activeService === 'consulting-detail'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">Enterprise AI Transformation</h3>
+                        <p class="text-gray-300">
+                            Helping business and executive leaders navigate the complex process of adopting practical, safe, and regulated artificial intelligence technologies across bank models or creative entities.
+                        </p>
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-white text-sm uppercase tracking-wide">Implementation Framework:</h4>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-brandBlue text-sm">1. AI Adoption Roadmap</h5>
+                                <p class="text-xs text-gray-400">Developing long-term tactical roadmaps for corporate digital transformation, ensuring technologies align with your core business model.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-brandBlue text-sm">2. Change Management Advisory</h5>
+                                <p class="text-xs text-gray-400">Transitioning corporate workspace culture from conventional structures to automated, cloud-integrated ecosystems.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Content 3: Market Intelligence -->
+                    <div x-show="activeService === 'market-intelligence'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">Market Intelligence &amp; Research</h3>
+                        <p class="text-gray-300">
+                            We translate massive volumes of unstructured market data into clear projections to facilitate strategic, real-time investor and brand decision-making.
+                        </p>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-white text-sm">Predictive Audience Analytics</h5>
+                                <p class="text-xs text-gray-400">Predictive behavioral modeling across digital networks to project interest shifts ahead of competitors.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-white text-sm">Competitor &amp; Industry Benchmarking</h5>
+                                <p class="text-xs text-gray-400">Comparative mapping using AI analytical tooling to capture market share and locate opportunities early.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Content 4: AI Workflow Automation -->
+                    <div x-show="activeService === 'workflow-automation'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">AI Workflow Automation</h3>
+                        <p class="text-gray-300">
+                            Replace redundant manual entry and multi-tiered admin friction points with customized autonomous processes and intelligent integrations.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800 flex gap-3">
+                                <i class="fa-solid fa-robot text-brandCyan mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Custom AI Agent Deployment</h5>
+                                    <p class="text-xs text-gray-400">Developing intelligent virtual assistants to process client queries and internal operations otonomously.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800 flex gap-3">
+                                <i class="fa-solid fa-network-wired text-brandBlue mt-1"></i>
+                                <div>
+                                    <h5 class="font-bold text-white text-sm">Intelligent Process Integration</h5>
+                                    <p class="text-xs text-gray-400">Connecting company software suites and cloud databases into one synchronized, hands-free AI framework.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Content 5: Academy -->
+                    <div x-show="activeService === 'academy-detail'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">AI Literacy &amp; Academy</h3>
+                        <p class="text-gray-300">
+                            The best software is only as good as the workforce operating it. We certify and train teams to operate generative models efficiently and securely.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-white text-sm">Prompt Engineering Mastery</h5>
+                                <p class="text-xs text-gray-400">Intensive, domain-specific prompt rekayasa programs built to raise employee output efficiency up to 10x.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-white text-sm">Capability Certification</h5>
+                                <p class="text-xs text-gray-400">Internal competency assessments ensuring safe, legally compliant, and structured corporate database queries.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Content 6: Smart Farming -->
+                    <div x-show="activeService === 'smart-farming'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">AI &amp; IoT Smart AgriTech</h3>
+                        <p class="text-gray-300">
+                            Deploying sensor and cloud precision networks onto conventional Indonesian crop grounds, converting farmland into highly efficient ecosystems.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex gap-2 items-center text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <strong>Smart Irrigation:</strong> Conserve water usage by up to 40% using precision automated scheduling.
+                            </li>
+                            <li class="flex gap-2 items-center text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <strong>Automated Fertilization:</strong> Precision nutrient distribution managed by active soil sensors.
+                            </li>
+                            <li class="flex gap-2 items-center text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <strong>Pest &amp; Disease Detection:</strong> computer vision systems via field cameras and automated drone passes.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Modal Content 7: Energy -->
+                    <div x-show="activeService === 'energy-oil'" class="space-y-6">
+                        <h3 class="text-2xl font-bold text-white">AI for Energy &amp; Oil Industry</h3>
+                        <p class="text-gray-300">
+                            Analyze large-scale operational streams, reducing critical infrastructure down-times while managing workforce safety otonomously.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-amber-500 text-sm"><i class="fa-solid fa-chart-line mr-2"></i> Predictive Maintenance</h5>
+                                <p class="text-xs text-gray-400">Early failure detection on pumps, rigs, and piping, cutting unplanned down-times by up to 30%.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-darkBg border border-gray-800">
+                                <h5 class="font-bold text-amber-500 text-sm"><i class="fa-solid fa-user-shield mr-2"></i> AI Safety System</h5>
+                                <p class="text-xs text-gray-400">Automated computer vision tracking PPE (personal protective equipment) compliance in high-risk zones.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="#contact" @click="activeService = null" class="w-full block text-center py-3 rounded-xl bg-brandBlue font-bold text-white">
+                            Consult on This Solution
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </section>
+
+    <!-- GEOGRAPHICAL JANGKAUAN / WORLD MAP (PDF pages 4-5) -->
+    <section id="coverage" class="py-24 border-t border-gray-800 bg-darkBg relative">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text info -->
+                <div class="lg:col-span-4 space-y-6">
+                    <span class="text-brandCyan font-semibold text-sm tracking-wider uppercase">Project Coverage</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">National &amp; Global Footprint</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        While our primary operational facilities, managed services, and digital connectivity assets are deployed in Jakarta and West Java, AI Unfiltered projects and technical partnerships cover global technology hubs:
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-brandCyan"></i>
+                            <strong>Asia-Pacific:</strong> Jakarta, Tokyo, Singapore
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-brandBlue"></i>
+                            <strong>Transatlantic:</strong> London, New York
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Interactive SVG Map representing PDF Page 4 -->
+                <div class="lg:col-span-8 glass-panel p-6 rounded-3xl border border-gray-800 relative flex justify-center">
+                    <div class="absolute inset-0 bg-brandBlue/5 rounded-3xl filter blur-xl"></div>
+                    <div class="relative w-full max-w-2xl">
+                        <!-- Custom World Map Outline SVG (Optimized) with Pin Drop Animations -->
+                        <svg class="w-full h-auto text-gray-700/40" viewBox="0 0 1000 500" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <!-- stylized map continents -->
+                            <path d="M 150,150 Q 180,100 250,120 T 300,200 Q 250,280 200,320 T 150,400 Z M 450,120 Q 500,80 550,120 T 600,200 Q 580,280 500,350 T 450,450 Z M 700,150 Q 800,120 850,200 T 900,350 Q 850,420 800,450 Z" />
+                            <path d="M 50,200 Q 100,180 120,220 T 140,300 Z M 650,250 Q 680,220 710,250 T 730,300 Z" opacity="0.6"/>
+                            <!-- Connecting lines (representing the global synergy) -->
+                            <path d="M 220,180 Q 500,100 520,380 M 520,380 L 800,220 M 520,380 L 780,290 M 520,380 L 710,290" fill="none" stroke="rgba(6, 182, 212, 0.4)" stroke-dasharray="5,5" stroke-width="2"/>
+                        </svg>
+
+                        <!-- Glowing Target Dots for Locations -->
+                        <!-- New York (Approx 220, 180) -->
+                        <div class="absolute top-[36%] left-[22%] -translate-x-1/2 -translate-y-1/2 group">
+                            <span class="absolute inline-flex h-4 w-4 rounded-full bg-brandCyan opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brandCyan"></span>
+                            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-darkCard border border-gray-800 px-2.5 py-1 rounded text-[10px] text-white font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20">New York</div>
+                        </div>
+
+                        <!-- London (Approx 470, 130) -->
+                        <div class="absolute top-[26%] left-[47%] -translate-x-1/2 -translate-y-1/2 group">
+                            <span class="absolute inline-flex h-4 w-4 rounded-full bg-brandCyan opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brandCyan"></span>
+                            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-darkCard border border-gray-800 px-2.5 py-1 rounded text-[10px] text-white font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20">London</div>
+                        </div>
+
+                        <!-- Tokyo (Approx 830, 200) -->
+                        <div class="absolute top-[40%] left-[83%] -translate-x-1/2 -translate-y-1/2 group">
+                            <span class="absolute inline-flex h-4 w-4 rounded-full bg-brandCyan opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brandCyan"></span>
+                            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-darkCard border border-gray-800 px-2.5 py-1 rounded text-[10px] text-white font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20">Tokyo</div>
+                        </div>
+
+                        <!-- Singapore (Approx 750, 320) -->
+                        <div class="absolute top-[64%] left-[75%] -translate-x-1/2 -translate-y-1/2 group">
+                            <span class="absolute inline-flex h-4 w-4 rounded-full bg-brandCyan opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brandCyan"></span>
+                            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-darkCard border border-gray-800 px-2.5 py-1 rounded text-[10px] text-white font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20">Singapore</div>
+                        </div>
+
+                        <!-- Jakarta (Approx 760, 370) -->
+                        <div class="absolute top-[74%] left-[76%] -translate-x-1/2 -translate-y-1/2 group">
+                            <span class="absolute inline-flex h-5 w-5 rounded-full bg-rose-500 opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+                            <div class="absolute bottom-5 left-1/2 -translate-x-1/2 bg-rose-950 border border-rose-800 px-3 py-1 rounded text-xs text-white font-extrabold shadow-lg shadow-rose-900/40 whitespace-nowrap z-20">JAKARTA (HQ)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KADIN PARTNERSHIP SYN-COMPLIANCE (PDF Page 7) -->
+    <section id="partners" class="py-24 border-t border-gray-800 bg-gradient-to-b from-darkCard/40 to-darkBg relative">
+        <div class="container mx-auto px-6">
+            <div class="glass-panel p-8 md:p-12 rounded-3xl border border-amber-500/20 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full filter blur-3xl"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left: Graphic mimicking KADIN Shield/Crest details -->
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <!-- Custom SVG representing KADIN Crest Theme (Gold Horse & Shield) -->
+                        <div class="relative h-44 w-44 rounded-2xl bg-gradient-to-b from-amber-500/20 to-transparent p-1 flex items-center justify-center border border-amber-500/30 shadow-inner">
+                            <div class="text-center">
+                                <i class="fa-solid fa-building-shield text-5xl text-amber-500 mb-2"></i>
+                                <span class="block text-xs font-bold text-amber-500 tracking-wider">KADIN INDONESIA</span>
+                                <span class="block text-[8px] text-gray-500 mt-1 uppercase">Digitalization Synergy</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-3 italic">"Tabah • Jujur • Setia" - National Alignment</p>
+                    </div>
+
+                    <!-- Right: Compliance content -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <span class="text-amber-500 font-bold text-sm tracking-wider uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> Compliance &amp; Strategic Legality
+                        </span>
+                        <h2 class="text-3xl font-extrabold text-white">National Digitalization Synergy with KADIN</h2>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            PT Nalar Utama Nusantara is committed to building a robust collaborative ecosystem with top-tier regulatory and economic institutions, ensuring every AI Workflow Automation implementation is supported by a stable legal framework:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                            <div class="p-4 rounded-2xl bg-darkBg border border-gray-800">
+                                <h4 class="font-bold text-white text-sm mb-1">National Synergy</h4>
+                                <p class="text-xs text-gray-500">Accelerating artificial intelligence adoption for businesses across the Indonesian archipelago.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-darkBg border border-gray-800">
+                                <h4 class="font-bold text-white text-sm mb-1">Guaranteed Compliance</h4>
+                                <p class="text-xs text-gray-500">Every operational change plan aligns with established national commerce rules.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-darkBg border border-gray-800">
+                                <h4 class="font-bold text-white text-sm mb-1">Economic Growth</h4>
+                                <p class="text-xs text-gray-500">Empowering traditional sectors to compete globally inside a productive digital framework.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM & ADDRESS -->
+    <section id="contact" class="py-24 border-t border-gray-800 bg-darkBg relative" x-data="{
+        name: '',
+        email: '',
+        message: '',
+        success: false,
+        submitForm() {
+            if(this.name && this.email && this.message) {
+                this.success = true;
+                this.name = '';
+                this.email = '';
+                this.message = '';
+            }
+        }
+    }">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Details (Page 35 info) -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-brandCyan font-semibold text-sm tracking-wider uppercase">Contact Us</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-white">Begin Your Transformation Journey</h2>
+                        <p class="text-gray-400 leading-relaxed text-sm">
+                            Ready to eliminate administrative inefficiencies, launch structured AI-driven content campaigns, or automate complex agricultural pipelines? Get in touch with us today.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="h-10 w-10 rounded-xl bg-brandBlue/10 border border-brandBlue/20 text-brandBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Headquarters Address</h4>
+                                <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+                                    PT Nalar Utama Nusantara<br>
+                                    Perumahan CBD Cibubur, Blok FR 01 No.30,<br>
+                                    Kec. Jatisampurna, Bekasi City, West Java 17434
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="h-10 w-10 rounded-xl bg-brandCyan/10 border border-brandCyan/20 text-brandCyan flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Email Contact</h4>
+                                <p class="text-xs text-gray-400 mt-1">aiunfilteredid@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Box -->
+                <div class="lg:col-span-7 glass-panel p-8 rounded-3xl border border-gray-800 shadow-xl relative">
+                    <h3 class="text-xl font-bold text-white mb-6">Send Us a Message</h3>
+                    
+                    <!-- Form Success Alert message -->
+                    <div x-show="success" x-transition class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm mb-6 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check mt-1"></i>
+                        <div>
+                            <span class="font-bold block">Message Sent Successfully!</span>
+                            The AI Unfiltered systems and advisory team will review your requirements and reach out shortly.
+                        </div>
+                    </div>
+
+                    <form @submit.prevent="submitForm()" class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Full Name / Corporate Entity</label>
+                            <input type="text" x-model="name" required placeholder="e.g. PT Swasta Sejahtera" class="w-full bg-darkBg border border-gray-800 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brandCyan">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Business Email Address</label>
+                            <input type="email" x-model="email" required placeholder="e.g. corporate@company.com" class="w-full bg-darkBg border border-gray-800 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brandCyan">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Your AI Solution Requirements</label>
+                            <textarea x-model="message" required rows="4" placeholder="Describe your operational bottleneck, desired automations, or request a free workflow audit schedule..." class="w-full bg-darkBg border border-gray-800 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brandCyan"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brandBlue to-brandCyan font-bold text-white shadow-lg shadow-brandBlue/15 hover:shadow-brandBlue/30 hover:scale-[1.01] transition-all">
+                            Send Inquiry <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 bg-darkBg/85 py-12 text-sm text-gray-500 relative z-10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-lg bg-gradient-to-tr from-brandBlue to-brandCyan text-white flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                    <span class="text-white font-bold block">AI Unfiltered</span>
+                    <span class="text-[9px] uppercase tracking-wider">PT Nalar Utama Nusantara</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-center md:text-right">
+                © 2026 PT Nalar Utama Nusantara. All Rights Reserved.<br>
+                <span class="text-gray-600">Partnered with KADIN Indonesia for verified security &amp; regulatory compliance.</span>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
